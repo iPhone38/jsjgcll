@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "description": "数镜 App 数据收集画像知识库 v1",
+    "note": "所有条目均引用公开资料（隐私政策/权限说明）。条目应定期核对，过期项须标记 stale。",
+    "review_date": "2026-11-01"
+  },
+  "apps": [
+    {
+      "id": "meituan",
+      "name": "美团",
+      "category": "生活服务",
+      "permissions": [
+        {"name": "定位", "necessity": "necessary", "reason": "外卖/到店服务需匹配附近商户", "risk": "low"},
+        {"name": "通讯录", "necessity": "unnecessary", "reason": "核心服务（点外卖、买票）不依赖好友关系；据公开报道其隐私政策含社交推荐用途", "risk": "medium"}
+      ],
+      "data_collection": [
+        {"item": "消费订单记录", "cloud": true, "risk": "medium", "source": "美团隐私政策：订单信息用于履约与服务改进", "advice": "可在设置中关闭个性化推荐"},
+        {"item": "设备信息", "cloud": true, "risk": "low", "source": "美团隐私政策：设备标识用于安全与统计"}
+      ],
+      "sources": ["https://meituan.com/about/privacy（以最新版为准）"]
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "category": "社交通讯",
+      "permissions": [
+        {"name": "通讯录", "necessity": "necessary", "reason": "好友发现是核心功能", "risk": "low"},
+        {"name": "麦克风", "necessity": "conditional", "reason": "语音消息需要，可按需授予", "risk": "low"}
+      ],
+      "data_collection": [
+        {"item": "聊天记录", "cloud": false, "risk": "low", "source": "微信隐私保护指引：聊天内容仅存储于本地设备", "advice": "注意：云端备份会改变此性质"},
+        {"item": "朋友圈社交关系", "cloud": true, "risk": "low", "source": "微信隐私保护指引"}
+      ],
+      "sources": ["微信隐私保护指引（以最新版为准）"]
+    },
+    {
+      "id": "generic-note-app",
+      "name": "通用云笔记/记账App",
+      "category": "工具",
+      "permissions": [
+        {"name": "存储", "necessity": "necessary", "reason": "保存笔记/账单文件", "risk": "low"}
+      ],
+      "data_collection": [
+        {"item": "账单/笔记内容", "cloud": true, "risk": "high", "source": "多数云笔记隐私政策：内容上传至服务器'用于提供服务与改进'", "advice": "若含消费记录、位置等敏感信息，优先选择支持本地模式的产品，或检查是否可关闭云同步"},
+        {"item": "使用行为统计", "cloud": true, "risk": "low", "source": "常见埋点SDK政策"}
+      ],
+      "sources": ["各产品隐私政策（使用前应核对具体产品）"]
+    },
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "category": "电商购物",
+      "permissions": [
+        {"name": "定位", "necessity": "conditional", "reason": "仅在'附近好店'等功能需要，可按需授予", "risk": "low"},
+        {"name": "通讯录", "necessity": "unnecessary", "reason": "购物与下单不依赖通讯录；公开资料显示其隐私政策含'共享给关联方用于营销'条款", "risk": "medium"}
+      ],
+      "data_collection": [
+        {"item": "购物与浏览记录", "cloud": true, "risk": "medium", "source": "淘宝隐私政策：订单与浏览信息用于个性化推荐与营销", "advice": "可在设置中关闭个性化广告推荐"},
+        {"item": "设备信息", "cloud": true, "risk": "low", "source": "淘宝隐私政策：设备标识用于安全与风控"}
+      ],
+      "sources": ["淘宝隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "category": "短视频",
+      "permissions": [
+        {"name": "麦克风", "necessity": "conditional", "reason": "拍摄/语音搜索需要，不拍不用可关闭", "risk": "low"},
+        {"name": "定位", "necessity": "conditional", "reason": "同城内容推荐需要，可设置为'使用时询问'", "risk": "low"}
+      ],
+      "data_collection": [
+        {"item": "观看与互动行为", "cloud": true, "risk": "medium", "source": "抖音隐私政策：浏览/点赞/评论用于内容推荐与画像", "advice": "可在设置中重置或关闭个性化推荐"},
+        {"item": "设备与网络信息", "cloud": true, "risk": "low", "source": "抖音隐私政策：设备标识用于安全与统计"}
+      ],
+      "sources": ["抖音隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "alipay",
+      "name": "支付宝",
+      "category": "支付金融",
+      "permissions": [
+        {"name": "相机", "necessity": "conditional", "reason": "扫码付款需要，可按需授予", "risk": "low"},
+        {"name": "定位", "necessity": "conditional", "reason": "乘车码/附近服务需要，可设置为'使用时询问'", "risk": "low"}
+      ],
+      "data_collection": [
+        {"item": "交易记录", "cloud": true, "risk": "high", "source": "支付宝隐私政策：交易信息用于履约、风控与账单服务", "advice": "金融数据敏感性高，建议定期核对'授权管理'中的第三方授权并清理不用的"},
+        {"item": "设备信息", "cloud": true, "risk": "low", "source": "支付宝隐私政策：设备标识用于安全风控"}
+      ],
+      "sources": ["支付宝隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "amap",
+      "name": "高德地图",
+      "category": "出行导航",
+      "permissions": [
+        {"name": "定位", "necessity": "necessary", "reason": "导航是核心功能，依赖持续定位", "risk": "low"},
+        {"name": "通讯录", "necessity": "unnecessary", "reason": "导航与地图服务不依赖通讯录", "risk": "medium"}
+      ],
+      "data_collection": [
+        {"item": "位置轨迹", "cloud": true, "risk": "high", "source": "高德隐私政策：位置信息用于导航与出行服务，含行程数据", "advice": "不导航时可关闭后台定位；检查'足迹'功能是否开启"},
+        {"item": "出行偏好统计", "cloud": true, "risk": "low", "source": "高德隐私政策"}
+      ],
+      "sources": ["高德地图隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "jd",
+      "name": "京东",
+      "category": "电商购物",
+      "permissions": [
+        {"name": "定位", "necessity": "conditional", "reason": "配送地址与到店服务需要，可按需授予", "risk": "low"}
+      ],
+      "data_collection": [
+        {"item": "购物订单记录", "cloud": true, "risk": "medium", "source": "京东隐私政策：订单信息用于履约与售后", "advice": "可在设置中关闭个性化广告"},
+        {"item": "设备信息", "cloud": true, "risk": "low", "source": "京东隐私政策：设备标识用于安全与统计"}
+      ],
+      "sources": ["京东隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "weibo",
+      "name": "微博",
+      "category": "社交媒体",
+      "permissions": [
+        {"name": "通讯录", "necessity": "unnecessary", "reason": "浏览与发博不依赖通讯录；据公开资料其隐私政策含'用于推荐可能认识的人'条款", "risk": "medium"}
+      ],
+      "data_collection": [
+        {"item": "发布与互动内容", "cloud": true, "risk": "medium", "source": "微博隐私政策：发布内容公开可见并被存储", "advice": "注意历史公开博文可被检索，必要时清理"},
+        {"item": "设备信息", "cloud": true, "risk": "low", "source": "微博隐私政策"}
+      ],
+      "sources": ["微博隐私政策（以最新版为准）"]
+    },
+    {
+      "id": "unknown",
+      "name": "未收录应用",
+      "category": "占位",
+      "permissions": [],
+      "data_collection": [],
+      "sources": []
+    }
+  ]
+}

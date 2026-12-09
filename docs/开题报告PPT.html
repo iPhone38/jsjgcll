@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>数镜 DataMirror — 开题报告</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#111; }
+  .slide {
+    width:1280px; height:720px; margin:20px auto; background:#fff;
+    padding:56px 72px; position:relative; overflow:hidden;
+    box-shadow:0 4px 24px rgba(0,0,0,.5); page-break-after:always;
+  }
+  .slide .num { position:absolute; bottom:24px; right:36px; color:#999; font-size:14px; }
+  h1 { font-size:44px; color:#0d2b4e; }
+  h2 { font-size:32px; color:#0d2b4e; border-left:8px solid #2b7de1; padding-left:16px; margin-bottom:28px; }
+  .tag { display:inline-block; background:#2b7de1; color:#fff; font-size:16px; padding:4px 14px; border-radius:14px; margin-bottom:14px; }
+  table { border-collapse:collapse; width:100%; font-size:19px; }
+  th { background:#0d2b4e; color:#fff; padding:10px 14px; text-align:left; }
+  td { border:1px solid #ccc; padding:9px 14px; }
+  ul { font-size:21px; line-height:1.75; margin-left:28px; }
+  li { margin-bottom:8px; }
+  .hl { color:#c0392b; font-weight:bold; }
+  .strong { background:#fff3cd; padding:0 4px; font-weight:bold; }
+  .grid { display:flex; gap:28px; }
+  .card { flex:1; background:#f2f7fd; border-radius:10px; padding:20px 24px; }
+  .card h3 { color:#0d2b4e; font-size:21px; margin-bottom:10px; }
+  .card p, .card li { font-size:18px; line-height:1.6; }
+  .flow { display:flex; align-items:stretch; gap:0; margin:18px 0; }
+  .fstep { flex:1; background:#eaf2fc; border:1px solid #2b7de1; padding:14px 12px; text-align:center; font-size:17px; }
+  .fstep b { display:block; color:#0d2b4e; font-size:18px; margin-bottom:6px; }
+  .farrow { width:38px; display:flex; align-items:center; justify-content:center; color:#2b7de1; font-size:26px; }
+  .cover { background:linear-gradient(135deg,#0d2b4e 0%,#14497f 60%,#2b7de1 100%); color:#fff; display:flex; flex-direction:column; justify-content:center; }
+  .cover h1 { color:#fff; font-size:64px; margin-bottom:16px; }
+  .cover .sub { font-size:26px; opacity:.85; margin-bottom:60px; }
+  .cover .info { font-size:20px; line-height:2; opacity:.9; }
+  .score { position:absolute; top:56px; right:72px; background:#0d2b4e; color:#fff; padding:6px 16px; border-radius:6px; font-size:16px; }
+</style>
+</head>
+<body>
+
+<!-- P1 封面 -->
+<div class="slide cover">
+  <h1>数镜 DataMirror</h1>
+  <div class="sub">你的个人数据暴露面体检 Agent —— 知道你的数据去了哪里</div>
+  <div class="info">
+    《计算机工程伦理与职业素养》开题报告<br>
+    第 X 组&nbsp;&nbsp;|&nbsp;&nbsp;汇报人：XXX&nbsp;&nbsp;|&nbsp;&nbsp;2026年11月12日
+  </div>
+</div>
+
+<!-- P2 选题价值：问题 -->
+<div class="slide">
+  <h2>问题：我们的数据交出去了，就再也看不见了</h2>
+  <ul>
+    <li><b>目标用户</b>：常用 20+ App/网站、从未系统管理过授权的普通用户（大学生、年轻上班族）</li>
+    <li>人均注册账号 50+，App 平均申请 10+ 项权限，<span class="hl">授权之后无人回看</span></li>
+    <li>隐私政策平均 8000+ 字，实际阅读率接近 0 —— "知情同意"形同虚设</li>
+    <li>只有等数据泄露事件上新闻，用户才"事后惊觉"</li>
+  </ul>
+  <table style="margin-top:20px">
+    <tr><th>现有工具</th><th>不足</th></tr>
+    <tr><td>手机系统权限管理</td><td>只管 App 权限，不管网页授权与数据流向</td></tr>
+    <tr><td>隐私政策摘要工具</td><td>只解读单个政策，不做整体暴露面分析</td></tr>
+    <tr><td>付费隐私查询服务</td><td>需上传个人数据，<span class="hl">体检工具自身成为隐私风险</span></td></tr>
+  </table>
+  <div class="num">2</div>
+</div>
+
+<!-- P3 选题价值：方案 -->
+<div class="slide">
+  <h2>方案：把"知情同意"从一次性点击，变成可持续的体检</h2>
+  <p style="font-size:21px;margin-bottom:16px">用户用自然语言描述使用习惯 → Agent 输出<b>暴露面风险清单</b>（评分 + 每条附来源依据 + 逐步整改指引）</p>
+  <table>
+    <tr><th>核心功能</th><th>解决的伦理问题</th></tr>
+    <tr><td>风险清单与暴露面评分</td><td>用户不知道自己交出了什么 —— 让"看不见"变成"看得见"</td></tr>
+    <tr><td>每条建议附来源依据</td><td>建议不可解释、不可核对 —— 每条可点开原文验证</td></tr>
+    <tr><td>全程本地处理、不落盘</td><td>体检工具自身收集数据 —— <span class="strong">隐私体检零隐私代价</span></td></tr>
+    <tr><td>整改指引（用户自主执行）</td><td>Agent 越权代办 —— 支持用户自主的伦理判断，不代做决定</td></tr>
+  </table>
+  <div class="num">3</div>
+</div>
+
+<!-- P4 伦理考量1 -->
+<div class="slide">
+  <h2>伦理风险分析（一）：情境 → 受影响者 → 后果 → 措施</h2>
+  <table style="font-size:18px">
+    <tr><th style="width:110px">维度</th><th>具体情境</th><th>受影响者与后果</th><th>初步应对</th></tr>
+    <tr><td><b>目标设定</b></td><td>若以"发现风险数"为指标，Agent 会夸大风险制造焦虑换取好评</td><td>用户：无谓焦虑、错误整改</td><td>主指标 = 建议准确率 + 用户整改完成率，不奖励数量</td></tr>
+    <tr><td><b>安全与可靠性</b></td><td>Agent 称"某 App 外发数据"但依据过期或错误</td><td>用户：误信误传；平台：被错误指控</td><td>建议强制引用公开来源；知识过期即标"待核实"</td></tr>
+    <tr><td><b>公平</b></td><td>知识库以大厂 App 为主，小众 App 查无记录</td><td>小众应用用户：得到"无风险"的假安心</td><td>未收录项明确标注"未评估"，与"无风险"严格区分</td></tr>
+    <tr><td><b>信息不足时</b></td><td>用户描述模糊，Agent 猜测补全后输出</td><td>用户：基于错误前提整改</td><td>触发追问环节，而非自行假设</td></tr>
+  </table>
+  <div class="num">4</div>
+</div>
+
+<!-- P5 伦理考量2 -->
+<div class="slide">
+  <h2>伦理风险分析（二）：隐私、可解释性与责任</h2>
+  <div class="grid" style="margin-bottom:20px">
+    <div class="card">
+      <h3>隐私</h3>
+      <ul style="font-size:18px">
+        <li>用户自述数据<b>仅存于会话内存</b>，退出即销毁</li>
+        <li>不写日志、不调外部数据接口</li>
+        <li><span class="strong">由程序强制：代码层面不实现任何持久化与外发通道，而非依赖提示词承诺</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>可解释性</h3>
+      <ul style="font-size:18px">
+        <li>每条建议附来源链接（隐私政策原文/权限说明）</li>
+        <li>用户可点开核对"它凭什么这么说"</li>
+        <li>结论适用范围显式声明（仅基于公开资料）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>责任</h3>
+      <ul style="font-size:18px">
+        <li>高风险建议（如"注销账号"）需用户<b>二次确认</b></li>
+        <li>保留会话内建议记录，供用户导出查证</li>
+        <li>Agent 只建议不代办，整改动作由用户执行</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:19px">外部工具三环节检查：知识库检索只读公开网页、不携带用户数据外出；不接入任何可执行操作的工具（杜绝越权/误删）；测试仅用构造数据、不触碰真实账号。</p>
+  <div class="num">5</div>
+</div>
+
+<!-- P6 技术方案 -->
+<div class="slide">
+  <h2>一个具体任务：体检"美团 + 某记账 App"用户</h2>
+  <div class="flow">
+    <div class="fstep"><b>① 用户描述</b>"我常用美团点外卖、记账App记了两年账"</div>
+    <div class="farrow">→</div>
+    <div class="fstep"><b>② 追问补全</b>"开了通讯录权限吗？账单存在本地还是云端？"<br><span style="color:#c0392b">人工参与A</span></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><b>③ 知识库检索</b>查询 App 数据收集画像（RAG）</div>
+    <div class="farrow">→</div>
+    <div class="fstep"><b>④ 风险推理</b>LLM 逐项判断"必要性 vs 风险"</div>
+    <div class="farrow">→</div>
+    <div class="fstep"><b>⑤ 输出清单</b>评分 + 依据 + 整改指引<br><span style="color:#c0392b">人工参与B：用户自主决定</span></div>
+  </div>
+  <ul style="font-size:19px">
+    <li><b>数据与工具</b>：自建知识库（20~30 个主流 App 的数据收集画像，来源为公开隐私政策）+ LLM API + RAG + 简易 Web 前端</li>
+    <li><b>评估方法</b>：构建 30 条标注测试用例测建议准确率（目标 ≥80%）；另抽 20 条输出做人工评审</li>
+  </ul>
+  <div class="num">6</div>
+</div>
+
+<!-- P7 实施计划 -->
+<div class="slide">
+  <h2>阶段计划与分工</h2>
+  <table style="margin-bottom:20px">
+    <tr><th>阶段</th><th>时间</th><th>交付物</th></tr>
+    <tr><td>开发冲刺</td><td>11月中 ~ 12月初</td><td>核心系统可运行、知识库 v1（20+ App）</td></tr>
+    <tr><td><span class="strong">中期检查</span></td><td><b>12/10</b></td><td>3 分钟预发布视频 + GitHub 仓库</td></tr>
+    <tr><td>首批试用</td><td>12/10 ~ 12/25</td><td>5~10 名真实用户，反馈问卷与使用记录</td></tr>
+    <tr><td>迭代推广</td><td>12/25 ~ 1/5</td><td>改进版本、扩大用户、整理使用证明</td></tr>
+  </table>
+  <div class="grid">
+    <div class="card"><h3>分工</h3><p>成员A：知识库建设｜成员B：Agent 管线｜成员C：前端与演示｜成员D：测试与推广</p></div>
+    <div class="card"><h3>推广与反馈</h3><p>本班同学 + 学生社团试用 → 课程社群/校园群传播；每次试用后 2 分钟问卷 + 使用记录统计（是否整改、是否复用）</p></div>
+  </div>
+  <div class="num">7</div>
+</div>
+
+<!-- P8 结尾 -->
+<div class="slide cover">
+  <h1 style="font-size:40px">我们不是又一个隐私保护工具，<br>而是让你第一次看清自己交出了什么。</h1>
+  <div class="sub" style="margin-top:40px">谢谢，欢迎提问</div>
+</div>
+
+</body>
+</html>

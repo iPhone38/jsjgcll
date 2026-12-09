@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>数镜 — 聊天式隐私体检</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f4f9; }
+  .chat-wrap { max-width:720px; margin:0 auto; height:100vh; display:flex; flex-direction:column; }
+  header { background:#0d2b4e; color:#fff; padding:16px 24px; }
+  header h1 { font-size:20px; }
+  header p { font-size:12.5px; opacity:.75; margin-top:3px; }
+  #msgs { flex:1; overflow-y:auto; padding:20px 24px; }
+  .msg { max-width:82%; padding:10px 14px; border-radius:14px; margin-bottom:12px; font-size:15px; line-height:1.6; white-space:pre-wrap; }
+  .bot { background:#fff; color:#1a2b3c; border-top-left-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .user { background:#2b7de1; color:#fff; margin-left:auto; border-top-right-radius:4px; }
+  #reportBox { display:none; margin:6px 0 16px; }
+  .score-line { font-size:17px; font-weight:bold; color:#0d2b4e; margin-bottom:10px; }
+  .finding { border-left:5px solid #ccc; background:#fff; padding:11px 14px; border-radius:0 8px 8px 0; margin-bottom:9px; font-size:14px; }
+  .finding.high { border-color:#c0392b; } .finding.medium { border-color:#e67e22; }
+  .finding.low { border-color:#27ae60; } .finding.unevaluated { border-color:#7f8c8d; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:10px; color:#fff; margin-right:6px; }
+  .badge.high{background:#c0392b}.badge.medium{background:#e67e22}.badge.low{background:#27ae60}
+  .badge.unevaluated{background:#7f8c8d}
+  .finding .src { font-size:12px; color:#7a8a99; margin-top:5px; }
+  .finding .adv { font-size:13px; color:#0d2b4e; margin-top:5px; }
+  .inputbar { display:flex; gap:10px; padding:14px 20px 22px; background:#f0f4f9; align-items:center; }
+  #txt { flex:1; padding:12px 16px; border:1px solid #c3d0dd; border-radius:22px; font-size:15px; outline:none; }
+  #send { background:#2b7de1; color:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:18px; cursor:pointer; }
+  .consent { font-size:12px; color:#5a6b7d; padding:0 20px 4px; display:flex; align-items:center; gap:6px; }
+  .typing { color:#8a97a5; font-size:13px; padding:4px 12px 10px; display:none; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 14px; }
+  .opt { background:#fff; border:1.5px solid #2b7de1; color:#2b7de1; padding:7px 16px; border-radius:18px; font-size:14px; cursor:pointer; }
+  .opt:hover { background:#eaf2fc; }
+  .opt.off { display:none; }
+</style>
+</head>
+<body>
+<div class="chat-wrap">
+  <header>
+    <h1>数镜 · 聊天式隐私体检</h1>
+    <p>像聊天一样说说你的 App 使用习惯，我来帮你分析 · 对话仅存于本次页面，不保存</p>
+  </header>
+  <div class="consent">
+    <input type="checkbox" id="consent_llm">
+    <label for="consent_llm">启用 AI 对话（对话内容将发送给大模型服务，不含个人身份信息；不勾选则使用本地助手，零外发）</label>
+  </div>
+  <div id="msgs"></div>
+  <div class="typing" id="typing">数镜正在输入…</div>
+  <div class="inputbar">
+    <input id="txt" placeholder="例如：我常用美团点外卖，开了定位和通讯录…" onkeydown="if(event.key==='Enter')send()">
+    <button id="send" onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+let sessionId = null, done = false;
+const msgs = document.getElementById('msgs');
+
+function bubble(text, who, options) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  msgs.appendChild(d);
+  if (who === 'bot' && options && options.length) {
+    const box = document.createElement('div');
+    box.className = 'opts';
+    options.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o;
+      b.onclick = () => {
+        box.querySelectorAll('.opt').forEach(x => x.classList.add('off'));
+        document.getElementById('txt').value = o;
+        send();
+      };
+      box.appendChild(b);
+    });
+    msgs.appendChild(box);
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function renderReport(report) {
+  const box = document.getElementById('reportBox');
+  box.style.display = 'block';
+  const names = {high:'高风险', medium:'中风险', low:'低风险', unevaluated:'未评估'};
+  let html = '<div class="score-line">📋 暴露面评分：' + report.score + ' / 100（越低暴露越多）</div>';
+  if (report.score === -1) html = '<div class="score-line">还需要补充一些信息…</div>';
+  for (const f of report.findings) {
+    html += `<div class="finding ${f.severity}">
+      <b><span class="badge ${f.severity}">${names[f.severity]||f.severity}</span>${f.app} — ${f.title}</b>
+      ${f.detail?`<div>${f.detail}</div>`:''}
+      ${f.source&&f.source!=='—'?`<div class="src">依据：${f.source}</div>`:''}
+      ${f.advice?`<div class="adv">💡 ${f.advice}</div>`:''}
+    </div>`;
+  }
+  box.innerHTML = html;
+  msgs.appendChild(box);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function send() {
+  const txt = document.getElementById('txt');
+  const text = txt.value.trim();
+  if (!text || done) return;
+  bubble(text, 'user');
+  txt.value = '';
+  document.getElementById('typing').style.display = 'block';
+  try {
+    const resp = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({session_id: sessionId, message: text,
+                            consent_llm: document.getElementById('consent_llm').checked})});
+    const data = await resp.json();
+    sessionId = data.session_id;
+    document.getElementById('typing').style.display = 'none';
+    bubble(data.reply, 'bot', data.options);
+    if (data.report) { renderReport(data.report); done = true; }
+  } catch (e) {
+    document.getElementById('typing').style.display = 'none';
+    bubble('网络出错了，请重试。', 'bot');
+  }
+}
+
+// 开场白
+bubble('你好！我是数镜 😊 通过几个小问题，帮你弄清个人信息交给了谁。\n点击选项就能回答，也可以直接打字。我们从哪个 App 开始？', 'bot',
+       ['美团', '微信', '淘宝', '云记账']);
+</script>
+</body>
+</html>
